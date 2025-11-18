@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso remoto</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="caminho/do/seu/icone.png">
+
+</head>
+<body>
+    <!-- Vídeo de fundo (sem controles) -->
+    <video autoplay muted loop id="bg-video">
+        <source src="CAPA.PNG" type="video/mp4">
+    </video>
+
+    <div class="container">
+        <h1>Baixe agora o nosso acesso remoto</h1>
+        <p>Clique em BAIXAR AGORA e siga as instruções de instalação.</p>
+        
+        <button class="download-btn" id="downloadBtn">BAIXAR AGORA</button>
+        
+        <!-- Vídeo flutuante com controles -->
+        <div class="floating-video">
+            <h3>Passo a passo de Como Baixar </h3>
+            <video controls id="floating-video-player">
+                <source src="Passo-a-Passo.mp4" type="video/mp4">
+            </video>
+            <div class="video-controls">
+                <button id="playPauseBtn">⏸️ Pausar</button>
+                <button id="muteBtn">🔊 Som</button>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <i>🖥️</i>
+                <h3>Meios de Atendimento</h3>
+                <p>WhatsApp, ligações e chat online.</p>
+            </div>
+            <div class="feature">
+                <i>💻</i>
+                <h3>Horários</h3>
+                <p>08h às 12h | 14h às 18h e Sábados: 08h às 13h</p>
+            </div>
+            <div class="feature">
+                <i>🗓️</i>
+                <h3>Datas de funcionamento</h3>
+                <p>Segunda a sábado</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 - Todos os direitos reservados - Plussoft</p>
+    </footer>
+
+    <script>
+        // Script para o botão de download
+        document.getElementById('downloadBtn').addEventListener('click', function() {
+            const fileUrl = 'https://antigo.plussoft.com.br/arquivos/cliente/Acesso_Remoto/AnyViewerSetup.exe';
+            const link = document.createElement('a');
+            link.href = fileUrl;
+            link.download = 'AnyViewerSetup.exe';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+
+        // Script para controles do vídeo flutuante
+        const floatingVideo = document.getElementById('floating-video-player');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const muteBtn = document.getElementById('muteBtn');
+
+        playPauseBtn.addEventListener('click', function() {
+            if (floatingVideo.paused) {
+                floatingVideo.play();
+                playPauseBtn.innerHTML = '⏸️ Pausar';
+            } else {
+                floatingVideo.pause();
+                playPauseBtn.innerHTML = '▶️ Play';
+            }
+        });
+
+        muteBtn.addEventListener('click', function() {
+            if (floatingVideo.muted) {
+                floatingVideo.muted = false;
+                muteBtn.innerHTML = '🔊 Som';
+            } else {
+                floatingVideo.muted = true;
+                muteBtn.innerHTML = '🔇 Mudo';
+            }
+        });
+    </script>
+</body>
+</html>
